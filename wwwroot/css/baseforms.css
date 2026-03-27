@@ -1,0 +1,234 @@
+.form__input-txt {
+  font-weight: 300;
+  font-size: calc(var(--index));
+  border: none;
+  border-bottom: 2px solid black;
+  transition: all 0.5s;
+}
+
+input {
+  overflow: hidden;
+}
+
+input[readonly] {
+  background-color: rgb(138, 138, 138, 0.5);
+}
+
+.sreadonly {
+  pointer-events: none;
+}
+
+.readonly {
+  background-color: rgb(138, 138, 138, 0.5);
+}
+
+.select__readonly {
+  pointer-events: none;
+}
+
+.no_events {
+  pointer-events: none;
+}
+
+.form_input-checkbox {
+  min-height: calc(var(--index));
+  min-width: calc(var(--index));
+  cursor: pointer;
+  margin: 2%;
+}
+
+.form__input-range {
+  overflow: visible;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 90%;
+  background-color: #bdc3c7;
+  border-radius: 5px;
+  outline: 0;
+}
+.form__input-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  background: var(--gradient-primary);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+}
+
+.form__input-range::-webkit-slider-thumb:hover {
+  background: var(--gradient-primary);
+  border: 2px solid var(--color-secondary);
+}
+
+.form__input-range::-webkit-slider-thumb:active {
+  transform: scale(1.6);
+}
+
+.form__input-txt:focus {
+  border: none;
+  outline: none;
+  border-bottom: 3px solid;
+  border-image-slice: 1;
+  border-image-source: var(--gradient-primary);
+}
+
+.form__input-num {
+  padding: 1px 3px;
+  font-weight: 400;
+  font-size: 1.1rem;
+  border: none;
+  border-bottom: 2px solid black;
+  transition: all 0.5s;
+}
+
+.form__input-num:focus {
+  border: none;
+  outline: none;
+  border-bottom: 3px solid;
+  border-image-slice: 1;
+  border-image-source: var(--gradient-primary);
+}
+
+.form__hidden {
+  display: none;
+}
+.form__input-date {
+  background-color: white;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  padding: calc(var(--index) * 0.5) calc(var(--index));
+  border-radius: calc(var(--index));
+}
+
+.form__input-textarea {
+  background-color: white;
+  width: 100%;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  padding: calc(var(--index) * 0.5) calc(var(--index));
+  border-radius: calc(var(--index));
+  resize: none;
+}
+
+.form__input-select {
+  font-size: 1.2rem;
+  text-align: center;
+  padding: (calc(var(--index)));
+  background-color: white;
+  border-radius: calc(var(--index));
+}
+
+.form__input-file {
+  display: none;
+}
+
+.for_input-file {
+  display: grid;
+  place-items: center;
+  background-color: white;
+  cursor: pointer;
+  border: 1px solid gray;
+  text-align: center;
+  color: rgba(71, 70, 70, 0.77);
+  font-size: 1rem;
+  transition: background-color 0.5s, color 0.5s;
+}
+
+.for_input-file:hover {
+  background-color: rgba(142, 139, 139, 0.877);
+  color: black;
+}
+
+.small__text-blue {
+  color: blue;
+  font-size: 1.2rem;
+}
+
+.bg_main-light {
+  background-color: white;
+}
+
+.bd_main_var-light {
+  background-color: var(--color-light);
+}
+
+.delete_edit_error-span {
+  font-size: 1rem;
+  color: rgb(225, 33, 33);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--index) * 2);
+}
+
+.validation-error {
+  color: var(--error-color);
+  font-size: calc(var(--index) * 0.7);
+  margin-top: calc(var(--index) * 0.2);
+}
+
+.alert {
+  padding: calc(var(--index) * 0.5);
+  margin-bottom: calc(var(--index));
+  border-radius: calc(var(--index) * 0.3);
+  font-size: calc(var(--index) * 0.8);
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: var(--error-color);
+}
+
+.alert-success {
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  color: #155724;
+}
+
+.alert-error {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+.form-control {
+  padding: calc(var(--index) * 0.5);
+  border: 1px solid #ccc;
+  border-radius: calc(var(--index) * 0.3);
+  font-size: calc(var(--index) * 0.8);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dropdown-select {
+  background-color: white;
+  background-repeat: no-repeat;
+  background-position: right calc(var(--index) * 0.5) center;
+  background-size: calc(var(--index) * 0.8);
+  padding-right: calc(var(--index) * 2);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.dropdown-select:focus {
+  outline: none;
+  border-color: var(--color-dark);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-dark);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: calc(var(--index) * 4);
+}

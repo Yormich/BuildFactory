@@ -1,0 +1,58 @@
+﻿@model SalesmanDataViewModel
+@section ScriptsAndStylesheets {
+    <link rel="stylesheet" href="~/css/applications.css"/>
+    <link rel="stylesheet" href="~/css/paymenttransactions.css">
+}
+@section Main {
+    <div class="transaction-page-wrapper add-transaction-size">
+        <div class="transaction_header_wrapper">
+            <h2 class="application_header text-highlight">Add Payment Transaction</h2>
+        </div>
+        <div class="add-transaction-application-container">
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+            <form asp-action="AddPaymentTransaction" asp-controller="Salesman" method="post">
+                <!-- Hidden field for Construction Application ID -->
+                <input type="hidden" asp-for="PaymentTransaction!.ConstructionApplicationId" />
+
+                <!-- Payment Sum Input -->
+                <div class="form-group">
+                    <label asp-for="PaymentTransaction!.PaymentSum" class="worker-name-d">Payment Amount:</label>
+                    <input asp-for="PaymentTransaction!.PaymentSum"
+                           type="number"
+                           step="0.01"
+                           min="0.01"
+                           class="form-control"
+                           placeholder="Enter payment amount"
+                           required />
+                    <span asp-validation-for="PaymentTransaction!.PaymentSum" class="text-danger"></span>
+                </div>
+
+                <!-- Payment Date Input -->
+                <div class="form-group">
+                    <label asp-for="PaymentTransaction!.PaymentDate" class="worker-name-d">Payment Date:</label>
+                    <input asp-for="PaymentTransaction!.PaymentDate"
+                           type="datetime-local"
+                           class="form-control"
+                           required />
+                    <span asp-validation-for="PaymentTransaction!.PaymentDate" class="text-danger"></span>
+                </div>
+
+                <div class="application-control-buttons-create">
+                    <a asp-action="CustomerApplicationPage"
+                       asp-controller="Salesman"
+                       asp-route-applicationId="@Model.PaymentTransaction!.ConstructionApplicationId"
+                       class="reject-app-btn btn cancel-application">Cancel</a>
+                    <button type="submit" class="edit-app-btn create-btn btn">Add Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

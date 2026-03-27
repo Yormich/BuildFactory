@@ -1,0 +1,125 @@
+﻿@model CustomerDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/baseforms.css" />
+}
+
+@section Main
+{
+    <section class="profile__section">
+        <div class="profile__image-wrapper">
+            <img class="up__img" src="~/img/user_icon.png" />
+        </div>
+        <div class="user__data-wrapper">
+            <h3 id="user__name">@($"{Model.CustomerData!.FirstName} {Model.CustomerData!.LastName}")</h3>
+
+            <div class="user__type-wrapper">
+                <span class="prop__name">User Type:</span>
+                <span class="prop__value">@Model.LoginInfo!.UserType!.TypeName</span>
+            </div>
+
+            <div class="add_info-wrapper">
+                <div>
+                    <span class="prop__name">Email: </span>
+                    <span class="prop__value">@Model.LoginInfo!.Email</span>
+
+                </div>
+
+                <div>
+                    <span class="prop__name">Phone Number: </span>
+                    <span class="prop__value">@Model.CustomerData!.PhoneNumber</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="personal__data-wrapper">
+        <form asp-action="UpdateCustomer" asp-controller="UserProfile" method="post" enctype="multipart/form-data">
+            <div class="client-form__inputs-wrapper form__wrapper">
+                <input asp-for="LoginInfo!.UserId" type="hidden" />
+                <input asp-for="LoginInfo!.HashedPassword" type="hidden" />
+                <input asp-for="CustomerData!.CustomerId" type="hidden" />
+                <input asp-for="CustomerData!.Status" type="hidden"/>
+                <input asp-for="ActiveAction" type="hidden" />
+
+                <div class="form__column lu1">
+                    <div class="client-form__row">
+                        <label class="form__lbl-position profile__form-lbl" asp-for="CustomerData!.FirstName">First Name</label>
+                        <input class="form__input-txt form_input bg_main-light form__input-position" asp-for="CustomerData!.FirstName"
+                               value="@Model.CustomerData!.FirstName" />
+                        <span class="form__validator-position" asp-validation-for="CustomerData!.FirstName"></span>
+                    </div>
+                    <div class="client-form__row">
+                        <label class="profile__form-lbl" asp-for="LoginInfo!.Email">Email</label>
+                        <input class="form__input-txt form_input bg_main-light form__input-position" asp-for="LoginInfo!.Email"
+                               value="@Model.LoginInfo!.Email" readonly />
+                        <span class="form__validator-position" asp-validation-for="LoginInfo!.Email"></span>
+                        @*   <div class="email__change-btn">
+                    <a class="email__change-lnk" asp-action="ChangeEmail" asp-controller="UserProfile">Change Email</a>
+                    </div>*@
+                    </div>
+                    <div class="client-form__row">
+                        <label class="form__lbl-position profile__form-lbl" asp-for="CustomerData!.PostalCode">Postal Code</label>
+                        <input class="form__input-position form__input-txt form_input" type="text" asp-for="CustomerData!.PostalCode"
+                               value="@Model.CustomerData!.PostalCode"/>
+                        <span class="form__validator-position" asp-validation-for="CustomerData!.PostalCode"></span>
+                    </div>
+
+                    <div class="client-form__row">
+                        <label class="form__lbl-position profile__form-lbl" asp-for="LoginInfo!.UserName">Username</label>
+                        <input class="form__input-position form__input-txt" type="text" asp-for="LoginInfo!.UserName"
+                               value="@Model.LoginInfo!.UserName" />
+                        <span class="form__validator-position" asp-validation-for="LoginInfo!.UserName"></span>
+                    </div>
+
+                    <div class="client-form__row">
+                        <label class="form__lbl-position profile__form-lbl" asp-for="CustomerData!.PhoneNumber">Phone Number</label>
+                        <input class="form__input-position form__input-txt" asp-for="CustomerData!.PhoneNumber"
+                               value="@Model.CustomerData!.PhoneNumber" type="text" />
+                        <span class="form__validator-position form_file-span" asp-validation-for="CustomerData!.PhoneNumber"></span>
+                    </div>
+
+                </div>
+                <div class="form__column ru1">
+                    <div class="client-form__row">
+                        <label class="form__lbl-position profile__form-lbl" asp-for="CustomerData!.LastName">Last Name</label>
+                        <input class="form__input-txt form_input bg_main-light form__input-position"
+                               asp-for="CustomerData!.LastName" value="@Model.CustomerData!.LastName" />
+                        <span class="form__validator-position" asp-validation-for="CustomerData!.LastName"></span>
+                    </div>
+                 @* <div class="client-form__row">
+                        <label class="form__lbl-position profile__form-lbl" asp-for="EmployeeData!.Worker.Salary">Salary</label>
+                        <input class="form__input-txt form_input bg_main-light form__input-position" asp-for="EmployeeData!.Worker.Salary"
+                               value="@Model.EmployeeData!.Worker.Salary" readonly />
+                        <span class="form__validator-position" asp-validation-for="EmployeeData!.Worker.Salary"></span>
+                    </div>*@
+                    <div class="client-form__row">
+                        <label class="form__lbl-position profile__form-lbl" asp-for="LoginInfo!.UserType!.TypeName">
+                            Role in system
+                        </label>
+                        <input class="form__input-txt form_input bg_main-light form__input-position" type="text"
+                               asp-for="LoginInfo!.UserType!.TypeName"
+                               value="@Model.LoginInfo!.UserType.TypeName" readonly/>
+                        <span class="form__validator-position" asp-validation-for="LoginInfo!.UserType!.TypeName"></span>
+                    </div>
+
+                    <div class="client-form__row">
+                        <label class="form__lbl-position profile__form-lbl" asp-for="RepeatedPassword">Old Password</label>
+                        <input class="form__input-txt form_input bg_main-light form__input-position" type="password"
+                               asp-for="RepeatedPassword" />
+                        <span class="form__validator-position" asp-validation-for="RepeatedPassword"></span>
+                    </div>
+
+                    <div class="client-form__row">
+                        <label class="form__lbl-position profile__form-lbl" asp-for="NewPassword">New Password</label>
+                        <input class="form__input-txt form_input bg_main-light form__input-position" type="password"
+                               asp-for="NewPassword" />
+                        <span class="form__validator-position" asp-validation-for="NewPassword"></span>
+                    </div>
+                </div>
+            </div>
+            <button class="btn submit__data-btn form-btn-position" type="submit">Submit Changes</button>
+        </form>
+    </section>
+}

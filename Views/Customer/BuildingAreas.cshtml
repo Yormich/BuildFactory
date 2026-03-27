@@ -1,0 +1,37 @@
+﻿@model CustomerDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/buildingareas.css"/>
+}
+
+
+@section Main
+{
+    <div class="areas_page_wrapper">
+        <div class="application_header_wrapper">
+            <span class="application_header text-highlight">Vacant Building Areas</span>
+        </div>
+
+        <div class="areas-container">
+            @if (Model.BuildingAreas!.Count > 0)
+            {
+                @foreach (BuildingArea area in Model.BuildingAreas!)
+                {
+                    <a class="area-container" asp-action="GetBuildingAreaBuildings" asp-controller="Customer" asp-route-buildingAreaId="@area.Id">
+                        <div class="area-title">
+                            <span>Area @area.Id</span>
+                        </div>
+                        <div class="address-row">
+                            <span class="city-name">City  @area.City</span><span class="address-name">, Full Address @area.Address</span>
+                        </div>
+                    </a>
+                }
+            }
+            else
+            {
+                <span class="no-buildings-available">None available. Please address build company for any propositions.</span>
+            }
+        </div>
+    </div>
+}

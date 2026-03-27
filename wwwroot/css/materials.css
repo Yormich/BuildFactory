@@ -1,0 +1,109 @@
+.materials_page_wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.material_header_wrapper {
+  display: flex;
+  width: 90%;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin: 3%;
+}
+
+.material_header {
+  font-size: calc(var(--index) * 1.5);
+  font-weight: 600;
+}
+
+.add_material-btn,
+.edit-material-btn,
+.delete-material-btn,
+.reject-mat-btn {
+  text-decoration: none;
+  color: var(--color-dark);
+  font-weight: 500;
+}
+
+.materials-container {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--index) * 2);
+  margin: 2%;
+}
+
+.material-container {
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  width: fit-content;
+  padding: 1%;
+  gap: calc(var(--index));
+  border-radius: calc(var(--index));
+  box-shadow: var(--base-shadow);
+}
+
+.material-row {
+  display: flex;
+  gap: calc(var(--index));
+}
+
+.delete-material-btn,
+.reject-mat-btn {
+  background-color: var(--error-color);
+}
+
+.delete-material-btn:hover,
+.reject-mat-btn:hover {
+  background-color: var(--color-dark);
+  color: whitesmoke;
+}
+
+.material-page-wrapper {
+  display: flex;
+  width: 70%;
+  flex-direction: column;
+  gap: calc(var(--index));
+  min-height: calc(var(--index) * 20);
+}
+
+.add-material-container {
+  display: flex;
+  border-radius: calc(var(--index));
+  box-shadow: var(--base-shadow);
+  flex-direction: row;
+}
+
+form {
+  display: flex;
+  min-width: 70%;
+  border-radius: calc(var(--index));
+  box-shadow: var(--base-shadow);
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 2%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--index) * 1);
+}
+
+.form-group {
+  width: 45%;
+  gap: var(--index);
+}
+
+.material-control-buttons-create {
+  display: flex;
+  margin: 1%;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+}

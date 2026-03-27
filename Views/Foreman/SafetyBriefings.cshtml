@@ -1,0 +1,48 @@
+﻿@model ForemanDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/briefings.css" />
+}
+
+@section Main
+{
+    <div class="briefings_page_wrapper">
+        <div class="briefing_header_wrapper">
+            <span class="briefing_header text-highlight">Safety Briefings</span>
+            <a class="add_briefing-btn btn" asp-action="CreateSafetyBriefing" asp-controller="Foreman">
+                Create New Briefing
+            </a>
+        </div>
+
+        <div class="briefings-container">
+            @if (Model.SafetyBriefings!.Count > 0)
+            {
+                @foreach (SafetyBriefing b in Model.SafetyBriefings!)
+                {
+                    <div class="briefing-container">
+                        <div class="briefing-info-row">
+                            <span class="briefing_number">Briefing @b.Id</span>
+                            <span class="briefing-date">Briefing Date: @UtilityFunctions.DateToHtmlFormatter(b.DateOfBriefing) </span>
+                        </div>
+                        <div class="briefing-info-row">
+                            <span class="briefing-topic">Topic: @b.Topic</span>
+                        </div>
+                        <div class="briefing-info-row">
+                            <a class="app-full-info-btn btn" asp-action="GetSafetyBriefing" asp-controller="Foreman"
+                               asp-route-briefingId="@b.Id">
+                                See Full Info
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="no-data-provided">
+                    <span class="no-ongoing-applications">There are not any created briefing yet, click to create any</span>
+                </div>
+            }
+        </div>
+    </div>
+}

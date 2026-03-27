@@ -1,0 +1,59 @@
+﻿@model ForemanDataViewModel
+
+@section ScriptsAndStylesheets {
+    <link rel="stylesheet" href="~/css/applications.css">
+}
+
+@section Main {
+    <div class="application-page-wrapper add-worker-size">
+        <div class="application_header_wrapper">
+            <h2 class="application_header text-highlight">Update status of Application</h2>
+        </div>
+
+        <div class="add-worker-application-container">
+
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            <form asp-action="UpdateStatus" asp-controller="Foreman" method="post">
+
+                <div class="form-group">
+                    <div class="form__row">
+                        <label asp-for="ConstructionApplicationStatus!.ConstructionStatus" class="worker-name-d">Select Status:</label>
+                        <select asp-for="ConstructionApplicationStatus!.ConstructionStatus" class="form-control dropdown-select" required>
+                            <option value="">-- Select a Status --</option>
+                            @foreach (ConstructionStatus s in Enum.GetValues<ConstructionStatus>())
+                            {
+                                <option value="@s">
+                                    @UtilityFunctions.GetEnumDisplayName(s)
+                                </option>
+                            }
+                        </select>
+                    </div>
+                 
+
+                    <div class="form__row">
+                        <label class="form__lbl-position" asp-for="ConstructionApplicationStatus!.DateOfStatusChange">Date of change</label>
+                        <input class="form__input-position form__input-date form_input" type="date" 
+                        asp-for="ConstructionApplicationStatus!.DateOfStatusChange"
+                               value="@(UtilityFunctions.DateToHtmlFormatter(Model.ConstructionApplicationStatus!.DateOfStatusChange))" />
+                        <span class="form__validator-position" asp-validation-for="ConstructionApplicationStatus!.DateOfStatusChange"></span>
+                    </div>
+                </div>
+
+                <div class="application-control-buttons-create">
+                    <a asp-action="OngoingApplications" asp-controller="Foreman"
+                       class="reject-app-btn btn cancel-application">Cancel</a>
+                    <button type="submit" class="edit-app-btn create-btn btn">Add Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

@@ -1,0 +1,235 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets {
+    <link rel="stylesheet" href="~/css/buildingpermits.css" />
+}
+
+@section Main {
+    <div class="type-page-wrapper add-type-size">
+        <div class="type_header_wrapper">
+            <h2 class="type_header text-highlight">Create Building Permit</h2>
+        </div>
+        <div class="add-type-container">
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    <p>@TempData["SuccessMessage"]</p>
+                </div>
+            }
+
+            <form asp-action="AddBuildingPermit" asp-controller="Administrator" method="post" id="buildingPermitForm">
+                <!-- Building Area Selection -->
+                <div class="form-group">
+                    <label asp-for="BuildingPermit!.BuildingAreaId" class="worker-name-d">Building Area:</label>
+                    <select asp-for="BuildingPermit!.BuildingAreaId" class="form-control" id="areaSelect" required>
+                        <option value="">-- Select Building Area --</option>
+                        @if (Model.BuildingAreas != null)
+                        {
+                            @foreach (var area in Model.BuildingAreas)
+                            {
+                                <option value="@area.Id" data-status="@area.AreaStatus">
+                                    @area.City - @area.Address (@area.AreaStatus.ToString().Replace("_", " "))
+                                </option>
+                            }
+                        }
+                    </select>
+                    <span asp-validation-for="BuildingPermit!.BuildingAreaId" class="text-danger"></span>
+                    <small class="form-text text-muted">Only vacant areas and areas with temporary restrictions are available for permits.</small>
+                </div>
+
+                <!-- Building Type Selection -->
+                <div class="form-group">
+                    <label asp-for="BuildingPermit!.BuildingTypeId" class="worker-name-d">Building Type:</label>
+                    <select asp-for="BuildingPermit!.BuildingTypeId" class="form-control" id="buildingTypeSelect" required disabled>
+                        <option value="">-- First select a building area --</option>
+                    </select>
+                    <span asp-validation-for="BuildingPermit!.BuildingTypeId" class="text-danger"></span>
+                    <small class="form-text text-muted">Available building types will be loaded based on the selected area.</small>
+                </div>
+
+                <!-- Building Type Details Display -->
+                <div id="buildingTypeDetails" class="building-type-details" style="display: none;">
+                    <div class="details-card">
+                        <h4>Building Type Details</h4>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <strong>Appointment:</strong>
+                                <span id="typeAppointment">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Estimated Cost:</strong>
+                                <span id="typeCost">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Number of Floors:</strong>
+                                <span id="typeFloors">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Quadrature:</strong>
+                                <span id="typeQuadrature">-</span> m²
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="type-control-buttons-create">
+                    <a asp-action="GetBuildingPermits"
+                       asp-controller="Administrator"
+                       class="reject-area-btn btn cancel-area">Cancel</a>
+                    <button type="submit" class="add-type-btn create-btn btn" id="submitBtn" disabled>Create Building Permit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const areaSelect = document.getElementById('areaSelect');
+            const buildingTypeSelect = document.getElementById('buildingTypeSelect');
+            const buildingTypeDetails = document.getElementById('buildingTypeDetails');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Handle area selection change
+            areaSelect.addEventListener('change', function() {
+                const areaId = this.value;
+
+                // Reset building type dropdown
+                buildingTypeSelect.innerHTML = '<option value="">-- Loading... --</option>';
+                buildingTypeSelect.disabled = true;
+                buildingTypeDetails.style.display = 'none';
+                submitBtn.disabled = true;
+
+                if (areaId) {
+                    // Fetch building types for selected area
+                    fetch(`/Administrator/GetBuildingTypesByArea/${areaId}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            buildingTypeSelect.innerHTML = '<option value="">-- Select Building Type --</option>';
+
+                            if (data && data.length > 0) {
+                                data.forEach(buildingType => {
+                                    const option = new Option(
+                                        buildingType.name,
+                                        buildingType.id
+                                    );
+                                    option.setAttribute('data-appointment', buildingType.appointment);
+                                    option.setAttribute('data-cost', buildingType.cost);
+                                    option.setAttribute('data-floors', buildingType.floors);
+                                    option.setAttribute('data-quadrature', buildingType.quadrature);
+                                    buildingTypeSelect.add(option);
+                                });
+                                buildingTypeSelect.disabled = false;
+                            } else {
+                                buildingTypeSelect.innerHTML = '<option value="">-- No building types available for this area --</option>';
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error fetching building types:', error);
+                            buildingTypeSelect.innerHTML = '<option value="">-- Error loading building types --</option>';
+                        });
+                } else {
+                    buildingTypeSelect.innerHTML = '<option value="">-- First select a building area --</option>';
+                }
+            });
+
+            // Handle building type selection change
+            buildingTypeSelect.addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+
+                if (this.value && selectedOption.hasAttribute('data-appointment')) {
+                    // Show building type details
+                    document.getElementById('typeAppointment').textContent = selectedOption.getAttribute('data-appointment');
+                    document.getElementById('typeCost').textContent = '$' + parseFloat(selectedOption.getAttribute('data-cost')).toLocaleString();
+                    document.getElementById('typeFloors').textContent = selectedOption.getAttribute('data-floors');
+                    document.getElementById('typeQuadrature').textContent = selectedOption.getAttribute('data-quadrature');
+
+                    buildingTypeDetails.style.display = 'block';
+                    submitBtn.disabled = false;
+                } else {
+                    buildingTypeDetails.style.display = 'none';
+                    submitBtn.disabled = true;
+                }
+            });
+
+            // Form validation
+            document.getElementById('buildingPermitForm').addEventListener('submit', function(e) {
+                if (!areaSelect.value || !buildingTypeSelect.value) {
+                    e.preventDefault();
+                    alert('Please select both building area and building type.');
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .building-type-details {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .details-card h4 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .detail-item {
+            padding: 8px;
+            background-color: white;
+            border-radius: 3px;
+            border-left: 3px solid #007bff;
+        }
+
+        .detail-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .form-control:disabled {
+            background-color: #e9ecef;
+            opacity: 0.6;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .alert {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .alert-danger {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+    </style>
+}

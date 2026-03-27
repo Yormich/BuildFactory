@@ -1,0 +1,77 @@
+﻿@model AdministratorDataViewModel
+@section ScriptsAndStylesheets {
+    <link rel="stylesheet" href="~/css/buildingtypes.css" />
+}
+@section Main {
+    <div class="type-page-wrapper add-type-size">
+        <div class="type_header_wrapper">
+            <h2 class="type_header text-highlight">Edit Building Type</h2>
+        </div>
+        <div class="add-type-container">
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+            <form asp-action="EditBuildingType" asp-controller="Administrator" method="post">
+                <!-- Hidden field for Building Type ID -->
+                <input type="hidden" asp-for="BuildingType!.Id" />
+
+                <div class="form-group">
+                    <label asp-for="BuildingType!.Name" class="worker-name-d">Name:</label>
+                    <input asp-for="BuildingType!.Name" class="form__input-txt" />
+                    <span asp-validation-for="BuildingType!.Name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="BuildingType!.Appointment" class="worker-name-d">Appointment:</label>
+                    <input asp-for="BuildingType!.Appointment" class="form__input-txt" />
+                    <span asp-validation-for="BuildingType!.Appointment" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="BuildingType!.Cost" class="worker-name-d">Estimated Cost:</label>
+                    <input asp-for="BuildingType!.Cost" class="form-control" type="number" min="0.01" step="0.01"
+                           placeholder="Enter estimated cost" />
+                    <span asp-validation-for="BuildingType!.Cost" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="BuildingType!.NumberOfFloors" class="worker-name-d">Number of Floors:</label>
+                    <input asp-for="BuildingType!.NumberOfFloors" class="form-control" type="number" min="1" step="1"
+                           placeholder="Enter number of floors" />
+                    <span asp-validation-for="BuildingType!.NumberOfFloors" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="BuildingType!.Quadrature" class="worker-name-d">Quadrature:</label>
+                    <input asp-for="BuildingType!.Quadrature" class="form-control" type="number" min="1" step="1"
+                           placeholder="Enter quadrature" />
+                    <span asp-validation-for="BuildingType!.Quadrature" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="BuildingType!.ConstructionPeriod" class="worker-name-d">Construction Period:</label>
+                    <input asp-for="BuildingType!.ConstructionPeriod" class="form__input-txt"
+                           placeholder="e.g., P1Y6M15D (1 year, 6 months, 15 days)"
+                           pattern="P(\d+Y)?(\d+M)?(\d+D)?"
+                           title="Enter period in ISO format: P1Y6M15D" />
+                    <small class="form-text text-muted">Format: P[years]Y[months]M[days]D (e.g., P2Y3M10D for 2 years, 3 months, 10 days)</small>
+                    <span asp-validation-for="BuildingType!.ConstructionPeriod" class="text-danger"></span>
+                </div>
+
+                <div class="type-control-buttons-create">
+                    <a asp-action="BuildingTypePage"
+                       asp-controller="Administrator"
+                       asp-route-buildingTypeId="@Model.BuildingType!.Id"
+                       class="reject-area-btn btn cancel-area">Cancel</a>
+                    <button type="submit" class="add-type-btn create-btn btn">Update Building Type</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

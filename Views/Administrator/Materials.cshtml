@@ -1,0 +1,55 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/materials.css" />
+}
+
+@section Main
+{
+    <div class="materials_page_wrapper">
+        <div class="material_header_wrapper">
+            <span class="material_header text-highlight">Materials</span>
+            <a class="add_material-btn btn" asp-action="AddMaterialPage" asp-controller="Administrator">
+                Add New Material
+            </a>
+        </div>
+
+        <div class="materials-container">
+            @if (Model.Materials!.Count > 0)
+            {
+                @foreach (Material material in Model.Materials!)
+                {
+                    <div class="material-container">
+                        <div class="material-row">
+                            <span class="material-number">Material @material.Id </span>
+                            <span class="material-name">Name: @material.MaterialName </span>
+                        </div>
+                        <div class="material-row">
+                            <span class="material-units">Amount Available @material.AmountAvailable in @material.UnitType!.UnitName </span>
+                           
+                            <span class="material-cost">Cost per Unit: @material.CostPerUnit </span>
+                        </div>
+                        <div class="material-row">
+                            <a class="edit-material-btn btn" asp-action="EditMaterialPage" asp-controller="Administrator"
+                                asp-route-materialId="@material.Id">
+                                Edit Material
+                            </a>
+
+                            <a class="delete-material-btn btn" asp-action="DeleteMaterial" asp-controller="Administrator"
+                               asp-route-materialId="@material.Id">
+                                Delete Material
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="no-data-provided">
+                    <span class="no-materials">There are no materials, please try to add new into system</span>
+                </div>
+            }
+        </div>
+    </div>
+}

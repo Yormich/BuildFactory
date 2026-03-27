@@ -1,0 +1,63 @@
+﻿@model CustomerDataViewModel
+
+@section ScriptsAndStylesheets 
+{
+    <link rel="stylesheet" href="~/css/applications.css">
+}
+
+@section Main 
+{
+    <div class="applications_page_wrapper edit-application-size">
+        <div class="application_header_wrapper">
+            <h2 class="application_header">Edit Application</h2>
+        </div>
+        <div class="application-container-detailed">
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+            
+            <form asp-action="EditApplication" asp-controller="Customer" method="post">
+                <!-- Building Permit Dropdown -->
+                <div class="form-group">
+                    <label for="BuildingPermitId" class="building-type-name-d">Select Building Permit:</label>
+                    <select name="BuildingPermitId" id="BuildingPermitId" class="form-control dropdown-select" required>
+                        <option value="">-- Select a Building Permit --</option>
+                        @if (Model.BuildingPermits != null)
+                        {
+                            @foreach (var permit in Model.BuildingPermits)
+                            {
+                                if (Model.ConstructionApplication!.BuildingPermitId != permit.Id)
+                                {
+                                    <option value="@permit.Id">
+                                        @($"{permit.BuildingArea!.City}, {permit.BuildingArea!.Address}") -
+                                        @($"{permit.BuildingType!.Name}, Cost ~ {permit.BuildingType!.Cost}, Estimated period is {permit.BuildingType!.ConstructionPeriod.ToHumanReadableString()}")
+                                    </option>
+                                }
+                            }
+                        }
+                    </select>
+                    <span asp-validation-for="ConstructionApplication!.BuildingPermitId" class="text-danger"></span>
+                </div>
+                
+                <div class="application-info">
+                    <p><strong>Application ID:</strong> @Model.ConstructionApplication!.Id</p>
+                    <p><strong>Current Status:</strong> @UtilityFunctions.GetEnumDisplayName(Model.ConstructionApplication!.ApplicationStatus)</p>
+                    <p><strong>Application Date:</strong> @UtilityFunctions.DateToHtmlFormatter(Model.ConstructionApplication!.ApplicationDate)</p>
+                </div>
+                
+                <div class="application-control-buttons">
+                    <a asp-action="ApplicationDetailed" asp-controller="Customer" 
+                       asp-route-applicationId="@Model.ConstructionApplication?.Id"
+                       class="reject-app-btn btn cancel-application">Cancel</a>
+                    <button type="submit" class="edit-app-btn  update-btn">Update Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

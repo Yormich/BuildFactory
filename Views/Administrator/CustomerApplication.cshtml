@@ -1,0 +1,121 @@
+﻿@model AdministratorDataViewModel
+@inject ClaimHelper claimHelper
+@{
+    ConstructionApplication app = Model.ConstructionApplication!;
+}
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/applications.css" />
+}
+
+@section Main
+{
+    <div class="application-container-detailed">
+        <div class="application-header-d">
+            <span class="application-name-d">Application @app.Id</span>
+            <span class="filler" />
+            <span class="building_permit-number">Building permit @app.BuildingPermit!.Id</span>
+        </div>
+        <div class="application-row-info">
+            <span class="application-status-d">Current Status: @UtilityFunctions.GetEnumDisplayName(app.ApplicationStatus)</span>
+            <span class="application-date-d">Applied at: @UtilityFunctions.DateToHtmlFormatter(app.ApplicationDate)</span>
+            @if (app.ApplicationStatus == ApplicationStatus.IN_PROGRESS)
+            {
+                <span class="start-date">Start date: @UtilityFunctions.DateToHtmlFormatter(app.DateOfConstructionStart)</span>
+                <span class="end-date">Oriented end: @UtilityFunctions.DateToHtmlFormatter(app.EstimatedDateOfConstructionEnd)</span>
+            }
+            else
+            {
+                <span class="start-date">Construction hasn't started yet. No data about estimated dates</span>
+            }
+        </div>
+        <div class="building-type-information">
+            <div class="building-type-row-info">
+                <span class="building-type-name-d">@app.BuildingPermit!.BuildingType!.Name</span>
+                <span class="building-type-appointment">Appointment: @app.BuildingPermit!.BuildingType!.Appointment</span>
+                <span class="building-type-cost">Estimated cost: @app.BuildingPermit!.BuildingType!.Cost</span>
+            </div>
+            <div class="building-type-row-info">
+                <span class="building-type-period">Estimated construction: @app.BuildingPermit!.BuildingType!.ConstructionPeriod.ToHumanReadableString() </span>
+                <span class="building-type-floors">Floors: @app.BuildingPermit!.BuildingType!.NumberOfFloors</span>
+                <span class="building-type-quadrature">Quadrature: @app.BuildingPermit!.BuildingType!.Quadrature</span>
+            </div>
+        </div>
+        <div class="materials-container">
+            <span class="needed-materials-d">Materials List:</span>
+            <div class="materials-wrapper">
+                @foreach (BuildingTypeMaterial btm in app.BuildingPermit!.BuildingType!.BuildingTypeMaterials)
+                {
+                    <div class="material-wrapper">
+                        <span class="material-name">@btm.Material!.MaterialName</span>
+                        <div class="additional-material-info">
+                            <span class="material-amount">Amount Needed: @btm.Amount in @btm.Material.UnitType!.UnitName</span>
+                            <span class="material-price">Price per Unit: @btm.Material!.CostPerUnit</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="building-area-info">
+            <span class="full-address">City: @app.BuildingPermit!.BuildingArea!.City @app.BuildingPermit!.BuildingArea!.Address</span>
+            <span class="area-status">Current Status: @UtilityFunctions.GetEnumDisplayName(app.BuildingPermit!.BuildingArea!.AreaStatus)</span>
+        </div>
+
+        <div class="application-workers">
+            <span class="application-workers-d">Application assigned workers</span>
+            <div class="workers-container">
+                @foreach (Worker worker in app.Workers)
+                {
+                    @if (worker.WorkerId != Convert.ToInt64(claimHelper.GetClaimValue(ClaimTypes.Sid)))
+                    {
+                        <div class="worker-container">
+                            <span class="worker-number">Worker @worker.WorkerId</span>
+                            <div class="info-row-worker">
+                                <span class="worker-name">@($"{worker.FirstName} {worker.LastName}")</span>
+                                <span class="worker-position">Position: @worker.WorkerPosition!.PositionName </span>
+                                <span class="hired-since-date">Hired Since: @UtilityFunctions.DateToHtmlFormatter(worker.HiredSince)</span>
+                            </div>
+                            <div class="info-row-worker">
+                                <span class="worker-salary">Salary: @worker.Salary</span>
+                                <span class="worker-phone-number">Phone Number: @worker.PhoneNumber</span>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="payment-information">
+            <span class="payment-title-d">Payment transactions for application</span>
+            <span class="application-payment-status">Payment Status: @UtilityFunctions.GetEnumDisplayName(app.PaymentStatus)</span>
+            <div class="payments-container">
+                @foreach (PaymentTransaction transaction in app.PaymentTransactions)
+                {
+                    <div class="transaction-container">
+                        <span class="transaction-number">Transaction @transaction.Id</span>
+                        <div class="info-row-transaction">
+                            <span class="transaction-sum">Paid @transaction.PaymentSum</span>
+                            <span class="transaction-date">Transaction Date: @UtilityFunctions.DateToHtmlFormatter(transaction.PaymentDate)</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="status-information">
+            <span class="status-title-d">Status history for application</span>
+            <div class="statuses-container">
+                @foreach (ConstructionApplicationStatus cas in app.ConstructionApplicationStatuses)
+                {
+                    <div class="status-container">
+                        <div class="info-row-status">
+                            <span class="status-name">Status: @UtilityFunctions.GetEnumDisplayName(cas.ConstructionStatus)</span>
+                            <span class="date-of-status-change">Changed at: @UtilityFunctions.DateToHtmlFormatter(cas.DateOfStatusChange)</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}

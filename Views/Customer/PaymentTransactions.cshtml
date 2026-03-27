@@ -1,0 +1,157 @@
+﻿@model CustomerDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/payments.css"/>
+}
+
+@section Main
+{
+    
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4 text-highlight">Payment Transactions Overview</h2>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Payment History Chart</h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="position: relative; height: 400px;">
+                        <canvas id="paymentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Payments</h5>
+                                <p class="card-text h3" id="totalPayments">$0.00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-success text-white">
+                            <div class="card-body">
+                                <h5 class="card-title">Number of Transactions</h5>
+                                <p class="card-text h3" id="transactionCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-info text-white">
+                            <div class="card-body">
+                                <h5 class="card-title">Average Payment</h5>
+                                <p class="card-text h3" id="averagePayment">$0.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Parse the chart data from ViewBag
+            const chartDataJson = @Html.Raw(ViewBag.ChartData);
+            
+            if (!chartDataJson || !chartDataJson.Data || chartDataJson.Data.length === 0) {
+                document.querySelector('.chart-container').innerHTML = 
+                    '<div class="text-center"><p class="text-muted">No payment transactions found.</p></div>';
+                return;
+            }
+            
+            const total = chartDataJson.Data.reduce((sum, amount) => sum + amount, 0);
+            const count = chartDataJson.Data.length;
+            const average = count > 0 ? total / count : 0;
+            
+            document.getElementById('totalPayments').textContent = '$' + total.toLocaleString('en-US', {minimumFractionDigits: 2});
+            document.getElementById('transactionCount').textContent = count;
+            document.getElementById('averagePayment').textContent = '$' + average.toLocaleString('en-US', {minimumFractionDigits: 2});
+            
+            const ctx = document.getElementById('paymentChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: chartDataJson.Labels,
+                    datasets: [{
+                        label: 'Payment Amount ($)',
+                        data: chartDataJson.Data,
+                        borderColor: 'rgb(75, 192, 192)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        tension: 0.1,
+                        fill: true,
+                        pointBackgroundColor: 'rgb(75, 192, 192)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(75, 192, 192)',
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Payment Transactions Over Time'
+                        },
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Payment: $' + context.parsed.y.toLocaleString('en-US', {minimumFractionDigits: 2});
+                                },
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Payment Date'
+                            },
+                            ticks: {
+                                maxRotation: 45,
+                                minRotation: 45
+                            }
+                        },
+                        y: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Amount ($)'
+                            },
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value.toLocaleString('en-US', {minimumFractionDigits: 2});
+                                }
+                            }
+                        }
+                    },
+                    interaction: {
+                        mode: 'nearest',
+                        axis: 'x',
+                        intersect: false
+                    }
+                }
+            });
+        });
+    </script>
+}

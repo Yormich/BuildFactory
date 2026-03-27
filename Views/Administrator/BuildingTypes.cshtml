@@ -1,0 +1,55 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/buildingtypes.css" />
+}
+
+@section Main
+{
+    <div class="bt_page_wrapper">
+        <div class="bt_header_wrapper">
+            <span class="bt_header text-highlight">Building Types</span>
+            <a class="add-bt-btn btn" asp-action="AddBuildingTypePage" asp-controller="Administrator">
+                Add Building Type
+            </a>
+        </div>
+
+        <div class="bts-container">
+            @if (Model.BuildingTypes!.Count > 0)
+            {
+                @foreach (BuildingType bt in Model.BuildingTypes!)
+                {
+                    <div class="bt-container">
+                        <div class="bt-row">
+                            <span class="bt_number">Building Type @bt.Id </span>
+                        </div>
+                        <div class="bt-row">
+                            <span class="building-type-name">Building: @bt.Name</span>
+                            <span class="bt-Appointment">
+                                @bt.Appointment
+                            </span>
+                            <span class="bt-cost">Cost: @bt.Cost </span>
+                        </div>
+                        <div class="bt-row">
+                            <span class="bt-period">Period: @bt.ConstructionPeriod.ToHumanReadableString() </span>
+                            <span class="bt-floors">Floors: @bt.NumberOfFloors </span>
+                            <span class="bt-quadrature">Quadrature: @bt.Quadrature </span>
+                        </div>
+                        <div class="bt-row">
+                            <a class="bt-info-btn btn" asp-action="BuildingTypePage" asp-controller="Administrator" asp-route-buildingTypeId="@bt.Id">
+                                Manage Building Type
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="no-data-provided">
+                    <span class="no-ongoing-bt">There are no building types created, try to create new</span>
+                </div>
+            }
+        </div>
+    </div>
+}

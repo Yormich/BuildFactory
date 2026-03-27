@@ -1,0 +1,25 @@
+﻿@model AuthenticationViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/site.css">
+}
+
+<div class="modal_container">
+    <div class="modal">
+        <h4 class="modal__h4">Enter into your <span class="text-highlight">build company</span> account</h4>
+        <form class="modal__form" asp-action="Login" asp-controller="Authentication" method="post">
+            <label id="login-lbl" class="form__label" asp-for="Login">Login</label>
+            <input id="login-input" class="form__input" asp-for="Login" type="text" placeholder="Email or username" value="@Model.Login">
+            <span id="login-validator" asp-validation-for="Login"></span>
+
+            <label id="password-input" class="form__label" asp-for="Password">Password</label>
+            <input id="password-input" class="form__input" asp-for="Password" type="password">
+            <span id="password-validator" asp-validation-for="Password"></span>
+
+            <button class="btn btn-submit btn-login" type="submit">Enter into account</button>
+        </form>
+        <a id="modal__register-link" asp-action="Register" asp-controller="Authentication">Don't have an account? Create new</a>
+    </div>
+</div>

@@ -1,0 +1,114 @@
+﻿@model AdministratorDataViewModel
+
+@{
+    Layout = "_MainLayout";
+}
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/register.css"/>
+    <link rel="stylesheet" href="~/css/baseforms.css"/>
+}
+
+
+<body>
+    <div class="main-wrapper">
+        <div class="register-form-wrapper">
+            <form class="register-form" asp-action="UpdateCustomer" asp-controller="Administrator" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="RegisterLoginInfo!.Customer!.CustomerId"/>
+                <input type="hidden" asp-for="RegisterLoginInfo!.UserId"/>
+                <div class="form-inputs-container">
+                    <div class="form__column lu1">
+                        <div class="form__row">
+                            <label class="register__form-lbl form__lbl_position" asp-for="RegisterLoginInfo!.Email">Email</label>
+                            <input class="form__input-txt bd_main_var-light form__input_position" asp-for="RegisterLoginInfo!.Email" type="text" 
+                                value="@Model.RegisterLoginInfo!.Email" readonly/>
+                            <span class="register__validation-span form__validator_position" asp-validation-for="RegisterLoginInfo!.Email"></span>
+                        </div>
+                        <div class="form__row">
+                            <label class="register__form-lbl form__lbl_position" asp-for="NewPassword">New Password</label>
+                            <input class="form__input-txt bd_main_var-light form__input_position" asp-for="NewPassword" type="password" />
+                            <span class="register__validation-span form__validator_position" asp-validation-for="NewPassword"></span>
+                        </div>
+                    </div>
+                    <div class="form__column ru1">
+                        <div class="form__row">
+                            <label class="register__form-lbl form__lbl_position" asp-for="RegisterLoginInfo!.Customer!.PhoneNumber">Phone Number*</label>
+                            <input class="form__input-txt bd_main_var-light form__input_position" asp-for="RegisterLoginInfo!.Customer!.PhoneNumber" type="tel" 
+                                value="@Model.RegisterLoginInfo.Customer!.PhoneNumber" />
+                            <span class="register__validation-span form__validator_position" asp-validation-for="RegisterLoginInfo!.Customer!.PhoneNumber"></span>
+                        </div>
+                        <div class="form__row">
+                            <label class="register__form-lbl form__lbl_position" asp-for="RepeatedPassword">Repeat Old Password</label>
+                            <input class="form__input-txt bd_main_var-light form__input_position" asp-for="RepeatedPassword" type="password" />
+                            <span class="register__validation-span form__validator_position" asp-validation-for="RepeatedPassword"></span>
+                        </div>
+                    </div>
+
+                    <div class="form__column ld1">
+                        <div class="form__row">
+                            <label class="register__form-lbl form__lbl_position" asp-for="RegisterLoginInfo!.Customer!.FirstName">First Name*</label>
+                            <input class="form__input-txt bd_main_var-light form__input_position" asp-for="RegisterLoginInfo!.Customer!.FirstName" type="text" 
+                            value="@Model.RegisterLoginInfo!.Customer!.FirstName" />
+                            <span class="register__validation-span form__validator_position" asp-validation-for="RegisterLoginInfo!.Customer!.FirstName"></span>
+                        </div>
+                        <div class="form__row">
+                            <label class="register__form-lbl form__lbl_position" asp-for="RegisterLoginInfo!.UserName">Username*</label>
+                            <input class="form__input-txt form__input_position" asp-for="RegisterLoginInfo!.UserName" type="text"
+                                   value="@Model.RegisterLoginInfo.UserName" />
+                            <span class="register__validation-span form__validator_position" asp-validation-for="RegisterLoginInfo!.UserName"></span>
+                        </div>
+                    </div>
+
+                    <div class="form__column rd1">
+                        <div class=form__row>
+                            <label class="register__form-lbl form__lbl_position" asp-for="RegisterLoginInfo!.Customer!.LastName">Last Name*</label>
+                            <input class="form__input-txt bd_main_var-light form__input_position" asp-for="RegisterLoginInfo!.Customer!.LastName" type="text" 
+                                value="@Model.RegisterLoginInfo!.Customer!.LastName" />
+                            <span class="register__validation-span form__validator_position" asp-validation-for="RegisterLoginInfo!.Customer!.LastName"></span>
+                        </div>
+                        <div class="form__row">
+                            <label class="register__form-lbl form__lbl_position" asp-for="RegisterLoginInfo!.Customer!.PostalCode">Postal Code*</label>
+                            <input class="form__input-txt bd_main_var-light form__input_position" asp-for="RegisterLoginInfo!.Customer!.PostalCode" type="text" 
+                            value="@Model.RegisterLoginInfo!.Customer!.PostalCode" />
+                            <span class="register__validation-span form__validator_position" asp-validation-for="RegisterLoginInfo!.Customer!.PostalCode"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="register__message-required">
+                    * Indicates required fields
+                </div>
+
+                <button class="btn-register btn disabled" type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+@section Footer
+{
+    <div class="footer__main">
+        <ul class="footer__links">
+            <li class="footer__item">
+                <a class="footer__link">Pricing</a>
+            </li>
+            <li class="footer__item">
+                <a class="footer__link">Privacy Policy</a>
+            </li>
+            <li class="footer__item">
+                <a class="footer__link">Contact Us</a>
+            </li>
+        </ul>
+        <img class="footer__logo" src="~/img/BuildFactoryLogo.jpg" alt="Footer Logo Image">
+
+        <div class="copyright__info">
+            &#169; This is a course project made by
+            <a class="github__link" href="">
+                Filler Filler
+            </a>
+            by the Database Organization discipline
+            for the Odessa National University named after I.I Mechnikov
+        </div>
+    </div>
+}

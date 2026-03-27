@@ -1,0 +1,65 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/buildingpermits.css" />
+}
+
+@section Main
+{
+    <div class="bp_page_wrapper">
+        <div class="bp_header_wrapper">
+            <span class="bp_header text-highlight">Building Permits</span>
+            <a class="add-bp-btn btn" asp-action="AddBuildingPermitPage" asp-controller="Administrator">
+                Add Building Permit
+            </a>
+        </div>
+
+        <div class="bps-container">
+            @if (Model.BuildingPermits!.Count > 0)
+            {
+                @foreach (BuildingPermit bp in Model.BuildingPermits!)
+                {
+               
+                    BuildingArea a = bp.BuildingArea!;
+                    BuildingType bt = bp.BuildingType!;
+                    <div class="bt-container">
+                        <div class="bt-row">
+                            <span class="bp-number">Permit: @bp.Id</span>
+                            <span class="bt_number">Building Type @bt.Id </span>
+                            <span class="ba-number">Building Area @a.Id</span>
+                        </div>
+                        <div class="bt-row">
+                            <span class="building-type-name">Building: @bt.Name</span>
+                            <span class="bt-Appointment">
+                                @bt.Appointment
+                            </span>
+                            <span class="bt-cost">Cost: @bt.Cost </span>
+                        </div>
+                        <div class="bt-row">
+                            <span class="bt-period">Period: @bt.ConstructionPeriod.ToHumanReadableString() </span>
+                            <span class="bt-floors">Floors: @bt.NumberOfFloors </span>
+                            <span class="bt-quadrature">Quadrature: @bt.Quadrature </span>
+                        </div>
+                        <div class="ba-row">
+                            <span class="ba-area">City: @a.City</span>
+                            <span class="ba-address">Address: @a.Address</span>
+                            <span class="ba-status">Status: @UtilityFunctions.GetEnumDisplayName(a.AreaStatus)</span>
+                        </div>
+                        <div class="bp-row">
+                            <a class="bt-info-btn btn" asp-action="GetBuildingPermitPage" asp-controller="Administrator" asp-route-buildingPermitId="@bp.Id">
+                                Manage Building Permit Documents
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="no-data-provided">
+                    <span class="no-ongoing-bt">There are no building permits created, try to create new</span>
+                </div>
+            }
+        </div>
+    </div>
+}

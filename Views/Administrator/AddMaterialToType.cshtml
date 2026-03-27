@@ -1,0 +1,57 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets {
+    <link rel="stylesheet" href="~/css/buildingtypes.css">
+}
+
+@section Main {
+    <div class="type_page_wrapper create-materialbt-size">
+        <div class="type_header_wrapper">
+            <h2 class="type_header text-highlight">Add new Material to Building Type</h2>
+        </div>
+
+        <div class="type-container-detailed">
+
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            <form asp-action="AddMaterialToType" asp-controller="Administrator" method="post">
+                <input type="hidden" asp-for="BuildingTypeMaterial!.BuildingTypeId" />
+                <div class="form-group">
+                    <label asp-for="BuildingTypeMaterial!.MaterialId" class="building-type-name-d">Select Material:</label>
+                    <select asp-for="BuildingTypeMaterial!.MaterialId" class="form-control dropdown-select" required>
+                        <option value="">-- Select a Material --</option>
+                        @if (Model.Materials != null)
+                        {
+                            @foreach (var m in Model.Materials!)
+                            {
+                                <option value="@m.Id">
+                                    @($"{m.MaterialName}, {m.UnitType!.UnitName}")" -
+                                    @($"Cost per Unit {m.CostPerUnit}")
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label asp-for="BuildingTypeMaterial!.Amount" class="building-type-name-d">Select Amount:</label>
+                    <input asp-for="BuildingTypeMaterial!.Amount" min="1" step="1" type="number" class="form-control"/>
+                    <span asp-validation-for="BuildingTypeMaterial!.Amount" class="text-danger"></span>
+                </div>
+
+                <div class="areas-control-buttons-create">
+                    <a asp-action="BuildingTypePage" asp-controller="Administrator" asp-route-buildingTypeId="@Model.BuildingTypeMaterial!.BuildingTypeId"
+                       class="reject-area-btn btn cancel-area">Cancel</a>
+                    <button type="submit" class="add-areatype-btn btn">Add Material</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

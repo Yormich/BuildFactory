@@ -1,0 +1,63 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/applications.css" />
+}
+
+@section Main
+{
+    <div class="applications_page_wrapper">
+        <div class="application_header_wrapper">
+            <span class="application_header text-highlight">Construction Applications</span>
+        </div>
+
+        <div class="applications-container">
+            @if (Model.Customer!.ConstructionApplications!.Count > 0)
+            {
+                @foreach (ConstructionApplication application in Model.Customer!.ConstructionApplications!)
+                {
+                    <div class="application-container">
+                        <div class="application-row">
+                            <span class="application_number">Application @application.Id</span>
+                            <span class="building_permit-number">Building permit @application.BuildingPermit!.Id </span>
+                        </div>
+                        <div class="application-row">
+                            <span class="building-type-name">Building: @application.BuildingPermit!.BuildingType!.Name</span>
+                            <span class="building-area-address">
+                                Area:
+                                @($"{application.BuildingPermit!.BuildingArea!.City}, {application.BuildingPermit!.BuildingArea!.Address}")
+                            </span>
+                            <span class="application-status">Current status: @UtilityFunctions.GetEnumDisplayName(application.ApplicationStatus)</span>
+                            <span class="application-payment-status">
+                                Payment status: @UtilityFunctions.GetEnumDisplayName(application.PaymentStatus)
+                            </span>
+                        </div>
+                        <div class="application-row">
+                            <span class="application-date">Created @UtilityFunctions.DateToHtmlFormatter(application.ApplicationDate)</span>
+                            @if (application.ApplicationStatus == ApplicationStatus.IN_PROGRESS)
+                            {
+                                <span class="start-date">Start date: @UtilityFunctions.DateToHtmlFormatter(application.DateOfConstructionStart)</span>
+                                <span class="end-date">Oriented end: @UtilityFunctions.DateToHtmlFormatter(application.EstimatedDateOfConstructionEnd)</span>
+                            }
+                            else
+                            {
+                                <span class="start-date">Construction hasn't started yet. No data about estimated dates</span>
+                            }
+                            <a class="app-full-info-btn btn" asp-action="GetConstructionApplication" asp-controller="Administrator"
+                               asp-route-constructionApplicationId="@application.Id">
+                                See Full Info
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="no-data-provided">
+                    <span class="no-ongoing-applications">There are no ongoing applications, please try again later</span>
+                </div>
+            }
+        </div>
+    </div>
+}

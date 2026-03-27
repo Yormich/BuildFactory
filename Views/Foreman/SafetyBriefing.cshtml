@@ -1,0 +1,60 @@
+﻿@model ForemanDataViewModel
+@inject ClaimHelper helper
+
+@{
+    SafetyBriefing b = Model.SafetyBriefing!;
+    long foremanId = Convert.ToInt64(helper.GetClaimValue(ClaimTypes.Sid));
+}
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/briefings.css"/>
+}
+
+@section Main
+{
+    <div class="briefing-container-detailed-d">
+        <div class="briefing-header-d">
+            <span class="briefing-name-d text-highlight">Briefing @b.Id</span>
+            <span class="filler"/>
+        </div>
+        <div class="briefing-row-info">
+            <span class="briefing-topic-d">Topic: @b.Topic</span>
+        </div>
+        <div class="briefing-row-info">
+            <span class="briefing-date-d">Briefing Date: @UtilityFunctions.DateToHtmlFormatter(b.DateOfBriefing)</span>
+        </div>
+
+        <div class="briefing-workers">
+            <span class="briefing-workers-d">Briefing assigned workers</span>
+            <a class="add-app-worker-btn btn" asp-action="GetAddWorkerForm" asp-controller="Foreman"
+               asp-route-briefingId="@b.Id">Add New Worker</a>
+
+            <div class="workers-container">
+                @foreach (Worker worker in b.WorkersOnBriefing)
+                {
+                    if (worker.WorkerId != foremanId)
+                    {
+                        <div class="worker-container">
+                            <span class="worker-number">Worker @worker.WorkerId</span>
+                            <div class="info-row-worker">
+                                <span class="worker-name">@($"{worker.FirstName} {worker.LastName}")</span>
+                                <span class="worker-position">Position: @worker.WorkerPosition!.PositionName </span>
+                                <span class="hired-since-date">Hired Since: @UtilityFunctions.DateToHtmlFormatter(worker.HiredSince)</span>
+                            </div>
+                            <div class="info-row-worker">
+                                <span class="worker-salary">Salary: @worker.Salary</span>
+                                <span class="worker-phone-number">Phone Number: @worker.PhoneNumber</span>
+                            </div>
+                            <div class="info-row-worker">
+                                <a class="remove-worker-btn btn" asp-action="RemoveWorkerFromBriefing" asp-controller="Foreman" asp-route-workerId="@worker.WorkerId">
+                                    Remove from briefing
+                                </a>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+}

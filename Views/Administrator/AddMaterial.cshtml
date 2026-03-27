@@ -1,0 +1,83 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets {
+    <link rel="stylesheet" href="~/css/materials.css" />
+}
+
+
+@section Main {
+    <div class="material-page-wrapper add-material-size">
+        <div class="material_header_wrapper">
+            <h2 class="material_header text-highlight">Add Material</h2>
+        </div>
+        <div class="add-material-container">
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+            <form asp-action="AddMaterial" asp-controller="Administrator" method="post">
+                <!-- Hidden field for Construction Application ID -->
+                <input type="hidden" asp-for="Material!.Id" />
+
+                <div class="form-group">
+                    <label asp-for="Material!.MaterialName" class="worker-name-d">Material Name:</label>
+                    <input asp-for="Material!.MaterialName" class="form-input-txt" type="text" value="@Model.Material!.MaterialName"/>
+                    <span asp-validation-for="Material!.MaterialName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Material!.CostPerUnit" class="worker-name-d">Cost Per Unit:</label>
+                    <input asp-for="Material!.CostPerUnit"
+                           type="number"
+                           step="0.01"
+                           min="0.01"
+                           class="form-control"
+                           placeholder="Enter cost per unit"
+                           required/>
+                    <span asp-validation-for="Material!.CostPerUnit" class="text-danger"></span>
+                </div>
+
+
+                <div class="form-group">
+                    <label asp-for="Material!.AmountAvailable" class="worker-name-d">Amount Available:</label>
+                    <input asp-for="Material!.AmountAvailable"
+                           type="number"
+                           step="1"
+                           min="0"
+                           class="form-control"
+                           placeholder="Enter available amount"
+                           required/>
+                    <span asp-validation-for="Material!.AmountAvailable" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Material!.UnitTypeId" class="worker-name-d">Select Unit Type:</label>
+                    <select asp-for="Material!.UnitTypeId" class="form-control dropdown-select" required>
+                        <option value="">-- Select a Material Unit Type --</option>
+                        @if (Model.MaterialUnitTypes != null)
+                        {
+                            @foreach (var unitType in Model.MaterialUnitTypes)
+                            {
+                                <option value="@unitType.Id">
+                                    @($"Unit Type - {unitType.UnitName}")
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="material-control-buttons-create">
+                    <a asp-action="GetMaterials"
+                       asp-controller="Administrator"
+                       class="reject-mat-btn btn cancel-material">Cancel</a>
+                    <button type="submit" class="add-mat-btn create-btn btn">Add Material</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

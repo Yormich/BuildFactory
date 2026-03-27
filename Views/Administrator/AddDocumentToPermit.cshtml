@@ -1,0 +1,41 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets {
+    <link rel="stylesheet" href="~/css/buildingpermits.css" />
+}
+
+
+@section Main {
+    <div class="bp-page-wrapper add-material-size">
+        <div class="bp_header_wrapper">
+            <h2 class="bp_header text-highlight">Add Document</h2>
+        </div>
+        <div class="add-document-container">
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+            <form asp-action="AddDocumentToPermit" asp-controller="Administrator" method="post">
+                <input type="hidden" asp-for="BuildingPermitDocument!.BuildingPermitId" />
+
+                <div class="form-group">
+                    <label asp-for="BuildingPermitDocument!.DocumentName" class="worker-name-d">Document Name:</label>
+                    <input asp-for="BuildingPermitDocument!.DocumentName" class="form__input-txt" type="text" value="@Model.BuildingPermitDocument!.DocumentName" />
+                    <span asp-validation-for="BuildingPermitDocument!.DocumentName" class="text-danger"></span>
+                </div>
+
+                <div class="material-control-buttons-create">
+                    <a asp-action="GetBuildingPermitPage"
+                       asp-controller="Administrator" asp-route-buildingPermitId="@Model.BuildingPermitDocument!.BuildingPermitId"
+                       class="reject-doc-btn btn cancel-material">Cancel</a>
+                    <button type="submit" class="add-doc-btn create-btn btn">Add Document</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

@@ -1,0 +1,53 @@
+﻿@model ForemanDataViewModel
+
+@section ScriptsAndStylesheets {
+    <link rel="stylesheet" href="~/css/applications.css">
+}
+
+@section Main {
+    <div class="application-page-wrapper add-worker-size">
+        <div class="application_header_wrapper">
+            <h2 class="application_header text-highlight">Add Worker to Application</h2>
+        </div>
+
+        <div class="add-worker-application-container">
+
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            <form asp-action="AddNewWorker" asp-controller="Foreman" method="post">
+
+                <!-- Building Permit Dropdown -->
+                <div class="form-group">
+                    <label asp-for="ConstructionApplicationWorker!.WorkerId" class="worker-name-d">Select Worker:</label>
+                    <select asp-for="ConstructionApplicationWorker!.WorkerId" class="form-control dropdown-select" required>
+                        <option value="">-- Select a Worker --</option>
+                        @if (Model.Workers != null)
+                        {
+                            @foreach (var w in Model.Workers)
+                            {
+                                <option value="@w.WorkerId">
+                                    @($"{w.FirstName} {w.LastName}") -
+                                    @($"{w.WorkerPosition!.PositionName} Hired Since: {UtilityFunctions.DateToHtmlFormatter(w.HiredSince)}")
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="application-control-buttons-create">
+                    <a asp-action="OngoingApplications" asp-controller="Foreman"
+                       class="reject-app-btn btn cancel-application">Cancel</a>
+                    <button type="submit" class="edit-app-btn create-btn btn">Add Worker</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

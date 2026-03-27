@@ -1,0 +1,72 @@
+﻿@model AdministratorDataViewModel
+@inject ClaimHelper claimHelper
+@{
+    BuildingPermit bp = Model.BuildingPermit!;
+}
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/buildingpermits.css" />
+    <link rel="stylesheet" href="~/css/applications.css"/>
+}
+
+@section Main
+{
+    <div class="application-container-detailed">
+        <div class="application-header-d">
+            <span class="application-name-d">Permit @bp.Id </span>
+            <span class="filler" />
+        </div>
+        <div class="bp-information">
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+            <div class="bp-row-info">
+                <span class="building-type-name-d">@bp.BuildingType!.Name</span>
+                <span class="building-type-appointment">Appointment: @bp.BuildingType!.Appointment</span>
+                <span class="building-type-cost">Estimated cost: @bp.BuildingType!.Cost</span>
+            </div>
+            <div class="bp-row-info">
+                <span class="building-type-period">Estimated construction: @bp.BuildingType!.ConstructionPeriod.ToHumanReadableString() </span>
+                <span class="building-type-floors">Floors: @bp.BuildingType!.NumberOfFloors</span>
+                <span class="building-type-quadrature">Quadrature: @bp.BuildingType!.Quadrature</span>
+            </div>
+        </div>
+        <div class="building-area-info">
+            <span class="full-address">City: @bp.BuildingArea!.City @bp!.BuildingArea!.Address</span>
+            <span class="area-status">Current Status: @UtilityFunctions.GetEnumDisplayName(bp!.BuildingArea!.AreaStatus)</span>
+        </div>
+
+        <div class="permit-information">
+            <span class="permit-title-d">Permit documents</span>
+            <a class="add-doc-btn btn" asp-action="AddDocumentToPermitPage" asp-controller="Administrator" asp-route-buildingPermitId="@bp.Id">
+                Add Document to Permit
+            </a>
+            <div class="docs-container">
+                @foreach (BuildingPermitDocument bpm in bp.BuildingPermitDocuments!)
+                {
+                    <div class="doc-container">
+                        <div class="info-row-status">
+                            <span class="doc-name">@bpm.DocumentName </span>
+                            <a class="delete-doc-btn btn" asp-action="DeleteDocumentFromPermit" asp-controller="Administrator" asp-route-documentName="@bpm.DocumentName">
+                                Delete document from permit
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="building-type-control-btns">
+            <a class="delete-bp-btn btn" asp-action="DeleteBuildingPermit" asp-controller="Administrator" asp-route-buildingPermitId="@bp.Id">
+                Delete Building Permit
+            </a>
+        </div>
+    </div>
+}

@@ -1,0 +1,161 @@
+.chart-container {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.chart-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+  text-align: center;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 400px;
+  margin-bottom: 30px;
+}
+
+.transactions-container {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.transactions-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #333;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 10px;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  margin: 8px 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+  transition: background-color 0.2s;
+}
+
+.transaction-item:hover {
+  background-color: #e9ecef;
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.transaction-customer {
+  font-weight: bold;
+  color: #007bff;
+  margin-bottom: 4px;
+}
+
+.transaction-details {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.transaction-amount {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #28a745;
+}
+
+.date-section {
+  margin-bottom: 25px;
+}
+
+.date-header {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #495057;
+  background-color: #e9ecef;
+  padding: 10px 15px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.no-transactions {
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  padding: 30px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 15px;
+  gap: 20px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+}
+
+.stats-summary {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #007bff;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.transaction-page-wrapper {
+  width: 80%;
+  margin: 3%;
+}
+
+.transaction_header_wrapper {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 3%;
+}
+
+.add-transaction-application-container {
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  border: 1px solid var(--color-dark);
+  border-radius: calc(var(--index));
+  padding: 2%;
+}

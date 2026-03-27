@@ -1,0 +1,47 @@
+﻿@model SalesmanDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/customers.css" />
+}
+
+@section Main
+{
+    <div class="customers_page_wrapper">
+        <div class="customers_header_wrapper">
+            <span class="customer_header text-highlight">Customers</span>
+        </div>
+
+        <div class="customers-container">
+            @if (Model.Customers!.Count > 0)
+            {
+                @foreach (Customer customer in Model.Customers!)
+                {
+                    <div class="customer-container">
+                        <div class="customer-row">
+                            <span class="customer_number">Customer @customer.CustomerId</span>
+                            <span class="created_apps-number">Created Applications: @customer.ConstructionApplications!.Count </span>
+                        </div>
+                        <div class="customer-row">
+                            <span class="customer-name">Name: @($"{customer.FirstName} {customer.LastName}")</span>
+                            <span class="customer-phone-number">Phone Number: @customer.PhoneNumber</span>
+                        </div>
+                        <div class="application-row">
+                            <span class="postal-code">Postal Code: @customer.PostalCode</span>
+                            <a class="app-full-info-btn btn" asp-action="CustomerLookupPage" asp-controller="Salesman"
+                               asp-route-customerId="@customer.CustomerId">
+                                Customer applications
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="no-data-provided">
+                    <span class="no-ongoing-applications">There are no customers in the system, please try again later</span>
+                </div>
+            }
+        </div>
+    </div>
+}

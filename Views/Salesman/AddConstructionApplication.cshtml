@@ -1,0 +1,54 @@
+﻿@model SalesmanDataViewModel
+
+@section ScriptsAndStylesheets {
+    <link rel="stylesheet" href="~/css/applications.css">
+}
+
+@section Main {
+    <div class="applications_page_wrapper create-application-size">
+        <div class="application_header_wrapper">
+            <h2 class="application_header text-highlight">Create New Application for Customer @(Model.ConstructionApplication!.CustomerId) </h2>
+        </div>
+
+        <div class="application-container-detailed">
+
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            <form asp-action="CreateCustomerApplication" asp-controller="Salesman" method="post">
+                <input type="hidden" asp-for="ConstructionApplication!.CustomerId" />
+
+                <!-- Building Permit Dropdown -->
+                <div class="form-group">
+                    <label asp-for="ConstructionApplication!.BuildingPermitId" class="building-type-name-d">Select Building Permit:</label>
+                    <select asp-for="ConstructionApplication!.BuildingPermitId" class="form-control dropdown-select" required>
+                        <option value="">-- Select a Building Permit --</option>
+                        @if (Model.BuildingPermits != null)
+                        {
+                            @foreach (var permit in Model.BuildingPermits)
+                            {
+                                <option value="@permit.Id">
+                                    @($"{permit.BuildingArea!.City}, {permit.BuildingArea!.Address}")" -
+                                    @($"{permit.BuildingType!.Name}, Cost ~ {permit.BuildingType!.Cost}, Estimated period is {permit.BuildingType!.ConstructionPeriod.ToHumanReadableString()}")
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="application-control-buttons-create">
+                    <a asp-action="CustomerLookupPage" asp-controller="Salesman" asp-route-customerId="@Model.ConstructionApplication!.CustomerId"
+                       class="reject-app-btn btn cancel-application">Cancel</a>
+                    <button type="submit" class="edit-app-btn create-btn">Create Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

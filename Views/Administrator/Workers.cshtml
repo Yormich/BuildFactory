@@ -1,0 +1,71 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/workers.css" />
+}
+
+@section Main
+{
+    <div class="workers_page_wrapper">
+        <div class="workers_header_wrapper">
+            <span class="workers_header text-highlight">Workers</span>
+            <a class="add-worker-btn btn" asp-action="" asp-controller="Administrator">
+                Add Worker
+            </a>
+            <a class="add-worker-btn btn" asp-action="" asp-controller="Administrator">
+                Add Worker With Login
+            </a>
+        </div>
+
+        <div class="workers-container">
+            @if (Model.Workers!.Count > 0)
+            {
+                @foreach (Worker worker in Model.Workers!)
+                {
+                    <div class="worker-container">
+                        <div class="worker-row">
+                            <span class="worker_number">Worker @worker.WorkerId</span>
+                            <span class="worker-status">Status: @UtilityFunctions.GetEnumDisplayName(worker.Status)</span>
+                        </div>
+                        <div class="worker-row">
+                            <span class="worker-name">Name: @($"{worker.FirstName} {worker.LastName}")</span>
+                            <span class="worker-phone-number">Phone Number: @worker.PhoneNumber</span>
+                            <span class="worker-position">Position: @worker.WorkerPosition!.PositionName</span>
+                        </div>
+                        <div class="worker-row">
+                            <span class="worker-salary">Salary: @worker.Salary</span>
+                            <span class="worker-hired-since">Hired Since: @UtilityFunctions.DateToHtmlFormatter(worker.HiredSince)</span>
+                        </div>
+                        <div class="worker-row">
+                            <a class="worker-full-info-btn btn" asp-action="" asp-controller="Administrator"
+                               asp-route-workerId="">
+                                Edit Worker Data
+                            </a>
+                            @if (worker.Status == WorkerStatus.WORKING)
+                            {
+                                <a class="c-setnonactive-btn btn" asp-action="ToggleWorkerStatus" asp-controller="Administrator"
+                                   asp-route-workerId="@worker.WorkerId">
+                                    Fire worker
+                                </a>
+                            }
+                            else
+                            {
+                                <a class="c-setactive-info-btn btn" asp-action="ToggleWorkerStatus" asp-controller="Administrator"
+                                   asp-route-workerId="@worker.WorkerId">
+                                    Restore worker in position
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="no-data-provided">
+                    <span class="no-ongoing-applications">There are no workers in the system, please try to add one</span>
+                </div>
+            }
+        </div>
+    </div>
+}

@@ -1,0 +1,66 @@
+﻿@model CustomerDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/buildingareas.css"/>
+}
+
+@{
+    BuildingArea area = Model.BuildingArea!;
+    Dictionary<int, int> buildingTypePermit = new();
+
+    foreach(BuildingPermit bp in area.BuildingPermits!)
+    {
+        buildingTypePermit.TryAdd(bp.BuildingTypeId, bp.Id);
+    }
+}
+
+@section Main
+{
+    <div class="areas_page_wrapper">
+        <div class="application_header_wrapper">
+            <span class="application_header text-highlight">Area @area!.Id</span>
+        </div>
+        <div class="building-area-wrapper">
+            <div class="building-area-header-wrapper">
+                <div class="address-row">
+                    <span class="city-name">City  @area.City</span><span class="address-name">, Full Address @area.Address</span>
+                </div>
+            </div>
+            <div class="building-area-content-wrapper">
+                <span class="area-content-Header">Available Building Types: </span>
+                <div class="building-types-container">
+                    @if(area.BuildingTypes!.Count > 0)
+                    {
+                        @foreach (BuildingType bt in area.BuildingTypes)
+                        {
+                            <div class="building-type-container">
+                                <span class="type-name">@bt.Name</span>
+                                <div class="type-info-row">
+                                    <span class="type-appointment">Appointment: @bt.Appointment</span>
+                                    <span class="type-quadrature">Quadrature: @bt.Quadrature</span>
+                                    <span class="type-floors-number">Floors: @bt.NumberOfFloors</span>
+                                </div>
+                                <div class="type-info-row">
+                                    <span class="type-cost">Cost: @bt.Cost</span>
+                                    <span class="estimated">Estimated construction time: @bt.ConstructionPeriod.ToHumanReadableString()</span>
+                                </div>
+                                <div class="type-info-row">
+                                    <span class="is-available-type">
+                                        Is available:
+                                        @(buildingTypePermit.TryGetValue(bt.Id, out int permitId) ? $"Available using permit {permitId}" :
+                                            $"Not available.'")
+                                    </span>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                    <span class="no-buildings-available">None available. Please address build company for any propositions.</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}

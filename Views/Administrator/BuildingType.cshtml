@@ -1,0 +1,94 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/buildingtypes.css" />
+}
+
+@{
+    BuildingType buildingType = Model.BuildingType!;
+}
+
+@section Main
+{
+    <div class="types_page_wrapper">
+        <div class="type_header_wrapper">
+            <span class="type_header text-highlight">Building Type @buildingType!.Id</span>
+        </div>
+        <div class="building-type-wrapper">
+            <div class="building-type-header-wrapper">
+                <div class="type-info-row">
+                    <span class="type-name">Name: @buildingType.Name</span>
+                </div>
+                <div class="type-info-row">
+                    <span class="type-appointment">Appointment: @buildingType.Appointment</span>
+                </div>
+            </div>
+            <div class="building-type-content-wrapper">
+                @if (ViewData.ModelState.ErrorCount > 0)
+                {
+                    <div class="alert alert-danger">
+                        @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <p>@modelError.ErrorMessage</p>
+                        }
+                    </div>
+                }
+                <span class="type-content-Header">Building Type Details: </span>
+                <div class="building-type-details-container">
+                    <div class="building-type-detail-container">
+                        <div class="detail-info-row">
+                            <span class="detail-quadrature">Quadrature: @buildingType.Quadrature</span>
+                            <span class="detail-floors-number">Number of Floors: @buildingType.NumberOfFloors</span>
+                        </div>
+                        <div class="detail-info-row">
+                            <span class="detail-cost">Cost: @buildingType.Cost</span>
+                            <span class="detail-construction-period">Construction Period: @buildingType.ConstructionPeriod.ToHumanReadableString()</span>
+                        </div>
+                    </div>
+                </div>
+                <a class="add-material-btn btn" asp-action="AddMaterialToTypePage" asp-controller="Administrator">
+                    Add Material to Building Type
+                </a>
+                <span class="type-content-Header">Required Materials: </span>
+                <div class="materials-container">
+                    @if (Model.BuildingType!.BuildingTypeMaterials!.Count > 0)
+                    {
+                        @foreach (BuildingTypeMaterial btm in Model.BuildingType!.BuildingTypeMaterials)
+                        {
+                            <div class="material-container">
+                                <span class="material-name">@btm.Material!.MaterialName</span>
+                                <div class="material-info-row">
+                                    <span class="material-unit-type">Unit Type: @btm.Material!.UnitType!.UnitName</span>
+                                    <span class="material-cost-per-unit">Cost per Unit: @btm.Material!.CostPerUnit</span>
+                                    <span class="material-amount-available">Available: @btm.Material!.AmountAvailable</span>
+                                </div>
+                                <div class="material-info-row">
+                                    <span class="material-amount-required">Required Amount: @btm.Amount</span>
+                                    <span class="material-total-cost">Total Cost: @(btm.Amount * btm.Material!.CostPerUnit)</span>
+                                </div>
+                                <div class="material-info-row">
+                                    <a class="remove-material-btn btn" asp-action="RemoveMaterialFromBuildingType" asp-controller="Administrator" asp-route-materialId="@btm.MaterialId">
+                                        Remove Material
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <span class="no-materials-available">No materials required. Try to add new materials to building type</span>
+                    }
+                </div>
+                <div class="building-type-control-btns">
+                    <a asp-action="EditBuildingTypePage" asp-controller="Administrator" class="edit-type-btn btn">
+                        Edit Building Type
+                    </a>
+                    <a asp-action="DeleteBuildingType" asp-controller="Administrator" class="delete-type-btn btn">
+                        Delete Building Type
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}

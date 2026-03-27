@@ -1,0 +1,41 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/buildingareas.css" />
+}
+
+
+@section Main
+{
+    <div class="areas_page_wrapper">
+        <div class="area_header_wrapper">
+            <span class="area_header text-highlight">Building Areas</span>
+            <a class="add-area-btn btn" asp-action="AddBuildingArea" asp-controller="Administrator">
+                Add New Area
+            </a>
+        </div>
+
+        <div class="areas-container">
+            @if (Model.BuildingAreas!.Count > 0)
+            {
+                @foreach (BuildingArea area in Model.BuildingAreas!)
+                {
+                    <a class="area-container" asp-action="BuildingAreaPage" asp-controller="Administrator" asp-route-buildingAreaId="@area.Id">
+                        <div class="area-title">
+                            <span>Area @area.Id</span>
+                        </div>
+                        <span class="area-status">Area Status: @UtilityFunctions.GetEnumDisplayName(area.AreaStatus) </span>
+                        <div class="address-row">
+                            <span class="city-name">City  @area.City</span><span class="address-name">, Full Address @area.Address</span>
+                        </div>
+                    </a>
+                }
+            }
+            else
+            {
+                <span class="no-areas-available">None available. Please try to create some areas</span>
+            }
+        </div>
+    </div>
+}

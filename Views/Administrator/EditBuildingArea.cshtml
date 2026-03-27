@@ -1,0 +1,60 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets {
+    <link rel="stylesheet" href="~/css/buildingareas.css" />
+}
+
+
+@section Main {
+    <div class="area-page-wrapper add-area-size">
+        <div class="area_header_wrapper">
+            <h2 class="area_header text-highlight">Edit Area @Model.BuildingArea!.Id </h2>
+        </div>
+        <div class="add-area-container">
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+            <form asp-action="EditBuildingArea" asp-controller="Administrator" method="post">
+                <input type="hidden" asp-for="BuildingArea!.Id" />
+
+                <div class="form-group">
+                    <label asp-for="BuildingArea!.City" class="worker-name-d">City:</label>
+                    <input asp-for="BuildingArea!.City" class="form__input-txt" />
+                    <span asp-validation-for="BuildingArea!.City" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="BuildingArea!.Address" class="worker-name-d">Address:</label>
+                    <input asp-for="BuildingArea!.Address" class="form__input-txt" />
+                    <span asp-validation-for="BuildingArea!.Address" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="BuildingArea!.AreaStatus" class="worker-name-d">Status:</label>
+                    <select asp-for="BuildingArea!.AreaStatus" class="form-control dropdown-select" required>
+                        <option value="">-- Select a Status --</option>
+                        @foreach (AreaStatus status in new AreaStatus[] { AreaStatus.VACANT, AreaStatus.TECHNICAL_RESTRICTIONS, AreaStatus.TEMPORARY_UNAVAILABLE })
+                        {
+                            <option value="@status">
+                                @($"{UtilityFunctions.GetEnumDisplayName(status)}")
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="area-control-buttons-create">
+                    <a asp-action="BuildingAreaPage"
+                       asp-controller="Administrator" asp-route-buildingAreaId="@Model.BuildingArea!.Id"
+                       class="reject-area-btn btn cancel-area">Cancel</a>
+                    <button type="submit" class="edit-area-btn create-btn btn">Submit Area Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

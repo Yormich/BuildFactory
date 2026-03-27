@@ -1,0 +1,65 @@
+.customers_page_wrapper {
+  width: 80%;
+  align-items: center;
+  flex-direction: column;
+  margin: 2%;
+}
+
+.customers_header_wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: calc(var(--index) * 1.5);
+  font-weight: 700;
+  margin-bottom: 2%;
+}
+
+.add-customer-btn {
+  font-size: calc(var(--index));
+}
+
+.customers-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--index));
+}
+
+.customer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--index));
+  border: 1px solid var(--color-dark);
+  box-shadow: var(--base-shadow);
+  padding: 2%;
+  width: 70%;
+  font-size: calc(var(--index) * 0.9);
+  height: fit-content;
+  min-width: 70%;
+  width: fit-content;
+}
+
+.customer-row,
+.application-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: calc(var(--index));
+  width: 100%;
+  align-items: center;
+}
+
+.btn {
+  text-decoration: none;
+  color: var(--color-dark);
+}
+
+.c-setnonactive-btn {
+  background-color: var(--error-color);
+}
+
+.c-setnonactive-btn:hover {
+  background-color: var(--color-dark);
+  color: whitesmoke;
+}

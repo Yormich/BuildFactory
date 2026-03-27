@@ -1,0 +1,355 @@
+﻿@model SalesmanDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="~/css/paymenttransactions.css" />
+}
+
+@section Main
+{
+    <div class="chart-container">
+        <div class="chart-title">Payment Transactions Dashboard</div>
+
+        <div class="stats-summary">
+            <div class="stat-item">
+                <div class="stat-value" id="totalTransactions">0</div>
+                <div class="stat-label">Total Transactions</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalAmount">$0</div>
+                <div class="stat-label">Total Amount</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="avgDaily">$0</div>
+                <div class="stat-label">Daily Average</div>
+            </div>
+        </div>
+
+        <div class="chart-wrapper">
+            <canvas id="paymentsChart"></canvas>
+        </div>
+
+        <div class="chart-legend" id="chartLegend">
+            <!-- Legend will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <div class="transactions-container">
+        <div class="transactions-title">Transaction Details</div>
+        <div id="transactionsList">
+            <!-- Transactions will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Get data from ViewBag
+        const chartDataJson = @Html.Raw(ViewBag.ChartData ?? "null");
+
+        console.log('Chart Data:', chartDataJson); // Debug log
+
+        function createChart(chartData) {
+            const ctx = document.getElementById('paymentsChart').getContext('2d');
+
+            // Fix: Use camelCase property name 'dailyData' instead of 'DailyData'
+            if (!chartData || !chartData.dailyData || chartData.dailyData.length === 0) {
+                // Show empty chart message
+                ctx.font = "16px Arial";
+                ctx.fillStyle = "#666";
+                ctx.textAlign = "center";
+                ctx.fillText("No payment data available", ctx.canvas.width / 2, ctx.canvas.height / 2);
+                return;
+            }
+
+            // Prepare chart data - Fix: Use camelCase
+            const labels = chartData.dailyData.map(d => d.label);
+
+            // Generate colors for top customers
+            const colors = [
+                '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF',
+                '#FF9F40', '#FF6384', '#C9CBCF'
+            ];
+
+            const datasets = [];
+            const customerColorMap = new Map();
+            let colorIndex = 0;
+
+            // First, get all unique customers across all days
+            const allUniqueCustomers = new Set();
+            chartData.dailyData.forEach(day => {
+                day.transactions.forEach(t => allUniqueCustomers.add(t.customer));
+            });
+
+            // Get top 5 customers by total transaction volume
+            const customerTotals = new Map();
+            chartData.dailyData.forEach(day => {
+                day.transactions.forEach(t => {
+                    const current = customerTotals.get(t.customer) || 0;
+                    customerTotals.set(t.customer, current + parseFloat(t.amount));
+                });
+            });
+
+            // Sort customers by total amount and get top 5
+            const topCustomers = Array.from(customerTotals.entries())
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5)
+                .map(entry => entry[0]);
+
+            console.log('Top 5 customers:', topCustomers);
+            console.log('Customer totals:', Array.from(customerTotals.entries()).sort((a, b) => b[1] - a[1]));
+
+            // Create the final customer set (top 5 + Others)
+            const allCustomers = new Set(topCustomers);
+
+            // Always add "Others" to show remaining transactions
+            allCustomers.add('Others');
+
+            // Assign colors to customers
+            Array.from(allCustomers).forEach(customer => {
+                if (customer !== 'Others') {
+                    customerColorMap.set(customer, colors[colorIndex % colors.length]);
+                    colorIndex++;
+                } else {
+                    customerColorMap.set('Others', '#C9CBCF');
+                }
+            });
+
+            // Create dataset for each customer
+            customerColorMap.forEach((color, customer) => {
+                const dataset = {
+                    label: customer,
+                    data: [],
+                    backgroundColor: color,
+                    borderColor: color,
+                    borderWidth: 1
+                };
+
+                chartData.dailyData.forEach((day, dayIndex) => {
+                    if (customer === 'Others') {
+                        // Sum of all transactions NOT in top 5 customers
+                        const othersTransactions = day.transactions.filter(t => !topCustomers.includes(t.customer));
+                        const othersSum = othersTransactions.reduce((sum, t) => sum + parseFloat(t.amount), 0);
+                        dataset.data.push(othersSum);
+
+                        if (dayIndex === 0) { // Debug first day only
+                            console.log(`Others transactions for ${day.date}:`, othersTransactions);
+                            console.log(`Others sum: ${othersSum}`);
+                        }
+                    } else {
+                        // Sum all transactions for this top customer on this day
+                        const customerTransactions = day.transactions.filter(t => t.customer === customer);
+                        const customerSum = customerTransactions.reduce((sum, t) => sum + parseFloat(t.amount), 0);
+                        dataset.data.push(customerSum);
+
+                        if (dayIndex === 0 && customerTransactions.length > 0) { // Debug first day only
+                            console.log(`${customer} transactions for ${day.date}:`, customerTransactions);
+                            console.log(`${customer} sum: ${customerSum}`);
+                        }
+                    }
+                });
+
+                datasets.push(dataset);
+            });
+
+            const chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Daily Payment Transactions (Top 5 Customers + Others)',
+                            font: {
+                                size: 16
+                            }
+                        },
+                        legend: {
+                            display: false // We'll create custom legend
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function (context) {
+                                    const dataIndex = context[0].dataIndex;
+                                    return new Date(chartData.dailyData[dataIndex].date).toLocaleDateString('en-US', {
+                                        weekday: 'long',
+                                        year: 'numeric',
+                                        month: 'long',
+                                        day: 'numeric'
+                                    });
+                                },
+                                label: function (context) {
+                                    const customer = context.dataset.label;
+                                    const amount = context.parsed.y;
+                                    return `${customer}: $${amount.toLocaleString()}`;
+                                },
+                                footer: function (context) {
+                                    const dataIndex = context[0].dataIndex;
+                                    const dayData = chartData.dailyData[dataIndex];
+                                    const dayTotal = dayData.transactions.reduce((sum, t) => sum + parseFloat(t.amount), 0);
+
+                                    // Debug: Calculate sum of all bars for this day
+                                    const barSum = context.map(item => item.parsed.y).reduce((sum, val) => sum + val, 0);
+
+                                    console.log(`Day ${dayData.date}:`);
+                                    console.log(`- Daily Total: ${dayTotal}`);
+                                    console.log(`- Bar Sum: ${barSum}`);
+                                    console.log(`- Transactions:`, dayData.transactions);
+
+                                    return [
+                                        `Daily Total: ${dayTotal.toLocaleString()}`,
+                                        `Bar Sum: ${barSum.toLocaleString()}`
+                                    ];
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            stacked: true,
+                            title: {
+                                display: true,
+                                text: 'Date'
+                            }
+                        },
+                        y: {
+                            stacked: true,
+                            title: {
+                                display: true,
+                                text: 'Transaction Amount ($)'
+                            },
+                            ticks: {
+                                callback: function (value) {
+                                    return '$' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Create custom legend
+            createCustomLegend(customerColorMap);
+        }
+
+        function createCustomLegend(customerColorMap) {
+            const legendContainer = document.getElementById('chartLegend');
+            legendContainer.innerHTML = '';
+
+            customerColorMap.forEach((color, customer) => {
+                const legendItem = document.createElement('div');
+                legendItem.className = 'legend-item';
+
+                const colorBox = document.createElement('div');
+                colorBox.className = 'legend-color';
+                colorBox.style.backgroundColor = color;
+
+                const label = document.createElement('span');
+                label.textContent = customer;
+
+                legendItem.appendChild(colorBox);
+                legendItem.appendChild(label);
+                legendContainer.appendChild(legendItem);
+            });
+        }
+
+        function displayTransactions(data) {
+            const container = document.getElementById('transactionsList');
+            container.innerHTML = '';
+
+            if (!data || data.length === 0) {
+                container.innerHTML = '<div class="no-transactions">No transactions found</div>';
+                return;
+            }
+
+            // Sort data by date descending
+            data.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            data.forEach(dayData => {
+                const dateSection = document.createElement('div');
+                dateSection.className = 'date-section';
+
+                const dateHeader = document.createElement('div');
+                dateHeader.className = 'date-header';
+                dateHeader.textContent = new Date(dayData.date).toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+                dateSection.appendChild(dateHeader);
+
+                // Sort transactions by amount descending
+                const sortedTransactions = [...dayData.transactions].sort((a, b) => parseFloat(b.amount) - parseFloat(a.amount));
+
+                sortedTransactions.forEach(transaction => {
+                    const transactionItem = document.createElement('div');
+                    transactionItem.className = 'transaction-item';
+
+                    const transactionInfo = document.createElement('div');
+                    transactionInfo.className = 'transaction-info';
+
+                    const customerName = document.createElement('div');
+                    customerName.className = 'transaction-customer';
+                    customerName.textContent = transaction.customer;
+
+                    const details = document.createElement('div');
+                    details.className = 'transaction-details';
+                    details.innerHTML = `
+                        Application #${transaction.applicationId} •
+                        ${transaction.timestamp}
+                    `;
+
+                    transactionInfo.appendChild(customerName);
+                    transactionInfo.appendChild(details);
+
+                    const amount = document.createElement('div');
+                    amount.className = 'transaction-amount';
+                    amount.textContent = `$${parseFloat(transaction.amount).toLocaleString()}`;
+
+                    transactionItem.appendChild(transactionInfo);
+                    transactionItem.appendChild(amount);
+                    dateSection.appendChild(transactionItem);
+                });
+
+                container.appendChild(dateSection);
+            });
+        }
+
+        function updateStatistics(data) {
+            if (!data || data.length === 0) {
+                document.getElementById('totalTransactions').textContent = '0';
+                document.getElementById('totalAmount').textContent = '$0';
+                document.getElementById('avgDaily').textContent = '$0';
+                return;
+            }
+
+            const totalTransactions = data.reduce((sum, day) => sum + day.transactions.length, 0);
+            const totalAmount = data.reduce((sum, day) =>
+                sum + day.transactions.reduce((daySum, t) => daySum + parseFloat(t.amount), 0), 0
+            );
+            const avgDaily = data.length > 0 ? totalAmount / data.length : 0;
+
+            document.getElementById('totalTransactions').textContent = totalTransactions.toLocaleString();
+            document.getElementById('totalAmount').textContent = `$${totalAmount.toLocaleString()}`;
+            document.getElementById('avgDaily').textContent = `$${Math.round(avgDaily).toLocaleString()}`;
+        }
+
+        // Initialize the dashboard
+        document.addEventListener('DOMContentLoaded', function () {
+            // Use data from ViewBag for both chart and transactions
+            if (chartDataJson) {
+                createChart(chartDataJson);
+                displayTransactions(chartDataJson.dailyData); // Fix: Use camelCase
+                updateStatistics(chartDataJson.dailyData);     // Fix: Use camelCase
+            } else {
+                console.error('No chart data available');
+            }
+        });
+    </script>
+}

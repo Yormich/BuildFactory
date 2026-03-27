@@ -1,0 +1,52 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets {
+    <link rel="stylesheet" href="~/css/buildingareas.css">
+}
+
+@section Main {
+    <div class="area_page_wrapper create-areabuildingtype-size">
+        <div class="area_header_wrapper">
+            <h2 class="area_header text-highlight">Add new Building Type to Area</h2>
+        </div>
+
+        <div class="application-container-detailed">
+
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            <form asp-action="AddBuildingTypeToArea" asp-controller="Administrator" method="post">
+                <input type="hidden" asp-for="AreaBuildingType!.AreaId"/>
+                <div class="form-group">
+                    <label asp-for="AreaBuildingType!.BuildingTypeId" class="building-type-name-d">Select Building Type:</label>
+                    <select asp-for="AreaBuildingType!.BuildingTypeId" class="form-control dropdown-select" required>
+                        <option value="">-- Select a Building Type --</option>
+                        @if (Model.BuildingTypes != null)
+                        {
+                            @foreach (var bt in Model.BuildingTypes!)
+                            {
+                                <option value="@bt.Id">
+                                    @($"{bt.Name}, {bt.Appointment}")" -
+                                    @($"Cost ~ {bt.Cost}, Estimated period is {bt.ConstructionPeriod.ToHumanReadableString()}")
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="areas-control-buttons-create">
+                    <a asp-action="BuildingAreaPage" asp-controller="Administrator" asp-route-buildingAreaId="@Model.AreaBuildingType!.AreaId"
+                       class="reject-area-btn btn cancel-area">Cancel</a>
+                    <button type="submit" class="add-areatype-btn btn">Add Building Type</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

@@ -1,0 +1,51 @@
+﻿@model ForemanDataViewModel
+
+@section ScriptsAndStylesheets {
+    <link rel="stylesheet" href="~/css/briefings.css">
+}
+
+@section Main {
+    <div class="briefing_page_wrapper create-briefing-size">
+        <div class="application_header_wrapper">
+            <h2 class="application_header text-highlight">Create New Briefing</h2>
+        </div>
+
+        <div class="briefing-container-detailed">
+
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@modelError.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            <form asp-action="AddSafetyBriefing" asp-controller="Foreman" method="post">
+
+                <!-- Building Permit Dropdown -->
+                <div class="briefing-input-form">
+                    <div class="form__row">
+                        <label class="form__lbl-position" asp-for="SafetyBriefing!.Topic">Topic</label>
+                        <input class="form__input-position form__input-txt" type="text" asp-for="SafetyBriefing!.Topic"
+                               value="@Model.SafetyBriefing!.Topic"/>
+                        <span class="form__validator-position" asp-validation-for="SafetyBriefing!.Topic"></span>
+                    </div>
+                    <div class="form__row">
+                        <label class="form__lbl-position" asp-for="SafetyBriefing!.DateOfBriefing">Date of briefing</label>
+                        <input class="form__input-position form__input-date form_input" type="date" asp-for="SafetyBriefing!.DateOfBriefing"
+                               value="@(UtilityFunctions.DateToHtmlFormatter(Model.SafetyBriefing!.DateOfBriefing))"/>
+                        <span class="form__validator-position" asp-validation-for="SafetyBriefing!.DateOfBriefing"></span>
+                    </div>
+                </div>
+
+                <div class="application-control-buttons-create">
+                    <a asp-action="SafetyBriefings" asp-controller="Foreman"
+                       class="reject-app-btn btn cancel-application">Cancel</a>
+                    <button type="submit" class="edit-app-btn create-btn btn">Create Briefing</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

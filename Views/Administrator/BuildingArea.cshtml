@@ -1,0 +1,81 @@
+﻿@model AdministratorDataViewModel
+
+@section ScriptsAndStylesheets
+{
+    <link rel="stylesheet" href="~/css/buildingareas.css" />
+}
+
+@{
+    BuildingArea area = Model.BuildingArea!;
+}
+
+@section Main
+{
+    <div class="areas_page_wrapper">
+        <div class="area_header_wrapper">
+            <span class="area_header text-highlight">Area @area!.Id</span>
+        </div>
+        <div class="building-area-wrapper">
+            <div class="building-area-header-wrapper">
+                <div class="address-row">
+                    <span class="city-name">City  @area.City</span><span class="address-name">, Full Address @area.Address</span>
+                </div>
+                <div class="address-row">
+                    <span>Area Status: @UtilityFunctions.GetEnumDisplayName(area.AreaStatus) </span>
+                </div>
+            </div>
+            <div class="building-area-content-wrapper">
+                @if (ViewData.ModelState.ErrorCount > 0)
+                {
+                    <div class="alert alert-danger">
+                        @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <p>@modelError.ErrorMessage</p>
+                        }
+                    </div>
+                }
+                <a class="add-area-type-btn btn" asp-action="AddBuildingTypeToAreaPage" asp-controller="Administrator">
+                    Add Building Type to Area
+                </a>
+                <span class="area-content-Header">Available Building Types: </span>
+                <div class="building-types-container">
+                    @if (Model.BuildingArea!.AreaBuildingTypes!.Count > 0)
+                    {
+                        @foreach (AreaBuildingType abt in Model.BuildingArea.AreaBuildingTypes)
+                        {
+                            <div class="building-type-container">
+                                <span class="type-name">@abt.BuildingType!.Name</span>
+                                <div class="type-info-row">
+                                    <span class="type-appointment">Appointment: @abt.BuildingType!.Appointment</span>
+                                    <span class="type-quadrature">Quadrature: @abt.BuildingType!.Quadrature</span>
+                                    <span class="type-floors-number">Floors: @abt.BuildingType!.NumberOfFloors</span>
+                                </div>
+                                <div class="type-info-row">
+                                    <span class="type-cost">Cost: @abt.BuildingType!.Cost</span>
+                                    <span class="estimated">Estimated construction time: @abt.BuildingType.ConstructionPeriod.ToHumanReadableString()</span>
+                                </div>
+                                <div class="type-info-row">
+                                    <a class="remove-type-btn btn" asp-action="RemoveBuildingTypeFromArea" asp-controller="Administrator" asp-route-buildingTypeId="@abt.BuildingTypeId">
+                                        Remove Building Type
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <span class="no-buildings-available">None available. Try to add new building types to area</span>
+                    }
+                </div>
+                <div class="building-area-control-btns">
+                    <a asp-action="EditBuildingAreaPage" asp-controller="Administrator" class="edit-area-btn btn">
+                        Edit Area
+                    </a>
+                    <a asp-action="DeleteBuildingArea" asp-controller="Administrator" class="delete-area-btn btn">
+                        Delete Area
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}

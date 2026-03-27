@@ -1,0 +1,144 @@
+.bp_page_wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--index));
+  align-items: center;
+  width: 95%;
+}
+
+.bp_header_wrapper {
+  align-items: center;
+  justify-content: space-between;
+  display: flex;
+  width: 100%;
+  margin: 2%;
+}
+
+.add-bp-btn,
+.bt-info-btn,
+.reject-area-btn,
+.add-doc-btn,
+.delete-bp-btn,
+.delete-doc-btn,
+.reject-doc-btn {
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--color-dark);
+}
+
+.reject-area-btn,
+.delete-bp-btn,
+.delete-doc-btn,
+.reject-doc-btn {
+  background-color: var(--error-color);
+}
+
+.reject-area-btn:hover,
+.delete-bp-btn:hover,
+.delete-doc-btn:hover {
+  background-color: var(--color-dark);
+  color: whitesmoke;
+}
+
+.type-control-buttons-create {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2%;
+  margin-top: 2%;
+}
+
+.bps-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: calc(var(--index));
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.bt-container {
+  border: 1px solid var(--color-dark);
+  width: fit-content;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--index) * 0.5);
+  padding: 1%;
+}
+
+.bp_header,
+.permit-title-d {
+  font-size: calc(var(--index) * 1.5);
+  font-weight: 700;
+}
+
+.bp-row,
+.ba-row,
+.bt-row {
+  display: flex;
+  align-items: center;
+  gap: calc((var(--index)));
+}
+
+.permit-information {
+  display: flex;
+  flex-direction: column;
+  gap: var(--index);
+}
+
+.add-doc-btn {
+  width: fit-content;
+}
+
+.docs-container {
+  padding: 1%;
+  overflow: scroll;
+  height: calc(var(--index) * 20);
+  border-radius: var(--index);
+  box-shadow: inset var(--base-shadow);
+  gap: calc(var(--index));
+  display: flex;
+  flex-direction: column;
+}
+
+.building-type-control-btns {
+  align-items: center;
+  justify-content: space-between;
+  display: flex;
+  margin-bottom: 2%;
+  margin-top: 2%;
+}
+
+.doc-container {
+  border: 1px solid var(--color-dark);
+  align-items: center;
+}
+.doc-name {
+  vertical-align: middle;
+  height: fit-content;
+  align-self: center;
+  font-weight: 500;
+  margin-left: 2%;
+}
+
+.bp-page-wrapper {
+  width: 50%;
+  margin: 2%;
+  border-radius: calc(var(--index));
+  min-height: calc(var(--index) * 20);
+}
+
+.add-document-container {
+  border-radius: calc(var(--index));
+  box-shadow: var(--base-shadow);
+  padding: 1%;
+  margin-top: 5%;
+}
+
+.material-control-buttons-create {
+  margin-bottom: 2%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
